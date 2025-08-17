@@ -95,16 +95,7 @@ export default function DynamicUIFormComponent({
     <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
       <form onSubmit={handleSubmit} className="space-y-4">
         {component.fields.map((field, index) => (
-          <div key={index}>
-            <label
-              htmlFor={field.name}
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              {field.label}
-              {field.required && <span className="text-red-500 ml-1">*</span>}
-            </label>
-            {renderField(field)}
-          </div>
+          <div key={index}>{renderField(field)}</div>
         ))}
         <button
           type="submit"
